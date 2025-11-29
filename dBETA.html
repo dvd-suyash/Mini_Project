@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dBETA - Event Discovery & Hosting Platform</title>
+    <style>
+        :root {
+            --primary-color: #0D5A7D;
+            --accent-color: #F39237;
+            --dark-bg: #0a0a0a;
+            --light-text: #ffffff;
+            --card-bg: rgba(13, 90, 125, 0.1);
+            --card-border: rgba(243, 146, 55, 0.2);
+            --transition-duration: 250ms;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            overflow-x: hidden;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            right: 1rem;
+            z-index: 1000;
+            padding: 1.5rem 2.5rem;
+            background: rgba(10, 10, 10, 0.25);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-duration) ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            padding: 1.5rem 2.5rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .navbar-brand span:first-child {
+            color: var(--primary-color);
+        }
+
+        .navbar-brand span:last-child {
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color var(--transition-duration);
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width var(--transition-duration);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--light-text);
+            border-radius: 2px;
+            transition: all var(--transition-duration);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: url('The Church of St_ Ignatius of Loyola.jpeg') center/cover fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.45);
+            z-index: 1;
+        }
+
+        .hero-bg-parallax {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-attachment: fixed;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-duration);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--light-text);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            border-color: var(--light-text);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(13, 90, 125, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--accent-color);
+            color: var(--dark-bg);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(243, 146, 55, 0.3);
+        }
+
+        /* ============ FEATURED EVENTS SECTION ============ */
+        .featured-section {
+            padding: 5rem 2rem;
+            background: url('image2.jpeg') center/cover fixed;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .featured-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.4);
+            z-index: 1;
+        }
+
+        .featured-section > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            color: var(--light-text);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        .event-card {
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: all var(--transition-duration);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-duration);
+        }
+
+        .event-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            background: var(--card-bg);
+            box-shadow: 0 20px 40px rgba(243, 146, 55, 0.15);
+        }
+
+        .event-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .event-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--light-text);
+            line-height: 1.4;
+        }
+
+        .event-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .event-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .event-detail-label {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .event-detail-value {
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .progress-container {
+            margin-top: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 3px;
+            transition: width 1s ease;
+            width: 0%;
+        }
+
+        .event-card.visible .progress-fill {
+            width: var(--progress-percentage);
+        }
+
+        /* ============ HOST EVENT SECTION ============ */
+        .host-section {
+            padding: 5rem 2rem;
+            background: url('img3.jpeg') center/cover fixed;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .host-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.5);
+            z-index: 1;
+        }
+
+        .host-section > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .host-form {
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .host-form h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+
+        .host-form > p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--light-text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--light-text);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all var(--transition-duration);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(243, 146, 55, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .submit-btn {
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            color: var(--light-text);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all var(--transition-duration);
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(243, 146, 55, 0.3);
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            background: rgba(10, 10, 10, 0.8);
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--light-text);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color var(--transition-duration);
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            font-size: 0.9rem;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: 0;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(10, 10, 10, 0.95);
+                width: 100%;
+                text-align: center;
+                gap: 1rem;
+                padding: 2rem 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height var(--transition-duration);
+            }
+
+            .nav-menu.active {
+                max-height: 500px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .featured-section {
+                padding: 3rem 1rem;
+            }
+
+            .section-header {
+                margin-bottom: 2rem;
+            }
+
+            .host-form {
+                padding: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content {
+                padding: 1rem;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            .event-card {
+                padding: 1.5rem;
+            }
+
+            .event-card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-brand">
+            <span>d</span><span>BETA</span>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#host">Host an Event</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-bg-parallax"></div>
+        <div class="hero-content">
+            <h1>Discover Events. Create Experiences.</h1>
+            <p>Find workshops, meetups, and activities around you — or host your own in minutes.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Explore Events</button>
+                <button class="btn btn-secondary">Host Event</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED EVENTS SECTION -->
+    <section class="featured-section" id="events">
+        <div class="section-header">
+            <h2>Featured Events</h2>
+        </div>
+        <div class="events-grid" id="eventsGrid">
+            <!-- Events will be populated here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- HOST EVENT SECTION -->
+    <section class="host-section" id="host">
+        <div class="section-header">
+            <h2>Host Your Event</h2>
+        </div>
+        <form class="host-form" id="hostForm">
+            <h2>Create Your Event</h2>
+            <p>Fill in the details below to list your event on dBETA</p>
+            
+            <div class="form-group">
+                <label for="eventTitle">Event Title *</label>
+                <input type="text" id="eventTitle" name="eventTitle" placeholder="Enter event title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="eventDescription">Description *</label>
+                <textarea id="eventDescription" name="eventDescription" placeholder="Describe your event" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eventDate">Date *</label>
+                    <input type="date" id="eventDate" name="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventTime">Time *</label>
+                    <input type="time" id="eventTime" name="eventTime" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eventCategory">Category *</label>
+                    <select id="eventCategory" name="eventCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Networking">Networking</option>
+                        <option value="Wellness">Wellness</option>
+                        <option value="Startup">Startup</option>
+                        <option value="Photography">Photography</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventSpots">Total Spots *</label>
+                    <input type="number" id="eventSpots" name="eventSpots" min="1" placeholder="e.g., 50" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="hostName">Your Name *</label>
+                <input type="text" id="hostName" name="hostName" placeholder="Your name" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Event</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>dBETA</h4>
+                <p>Discover events. Create experiences.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#events">Browse Events</a></li>
+                    <li><a href="#host">Host Event</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 dBETA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============ EVENTS DATA ============
+        const events = [
+            {
+                id: 1,
+                title: "Creative Minds Workshop 2025",
+                description: "A hands-on session for artists, designers, and creators.",
+                date: "Dec 5, 2025",
+                time: "2:00 PM – 5:00 PM",
+                registered: 32,
+                spots: 50,
+                category: "Workshop"
+            },
+            {
+                id: 2,
+                title: "Tech Innovators Meetup",
+                description: "A networking meetup for programmers, founders, and tech enthusiasts.",
+                date: "Nov 30, 2025",
+                time: "6:30 PM – 9:00 PM",
+                registered: 85,
+                spots: 120,
+                category: "Networking"
+            },
+            {
+                id: 3,
+                title: "Wellness & Mindfulness Retreat",
+                description: "A guided relaxation and mental wellness experience.",
+                date: "Dec 12, 2025",
+                time: "8:00 AM – 1:00 PM",
+                registered: 18,
+                spots: 30,
+                category: "Wellness"
+            },
+            {
+                id: 4,
+                title: "Startup Pitch Night",
+                description: "Upcoming founders showcase ideas to mentors & investors.",
+                date: "Dec 3, 2025",
+                time: "5:00 PM – 8:00 PM",
+                registered: 42,
+                spots: 60,
+                category: "Startup"
+            },
+            {
+                id: 5,
+                title: "Photography Walk: Capture the City",
+                description: "A guided city photography event for beginners & pros.",
+                date: "Dec 7, 2025",
+                time: "7:00 AM – 10:00 AM",
+                registered: 26,
+                spots: 40,
+                category: "Photography"
+            }
+        ];
+
+        // ============ RENDER EVENTS ============
+        function renderEvents() {
+            const eventsGrid = document.getElementById('eventsGrid');
+            eventsGrid.innerHTML = '';
+
+            events.forEach((event, index) => {
+                const progressPercentage = (event.registered / event.spots) * 100;
+                const card = document.createElement('div');
+                card.className = 'event-card';
+                card.style.setProperty('--progress-percentage', `${progressPercentage}%`);
+                card.style.animationDelay = `${index * 0.1}s`;
+
+                card.innerHTML = `
+                    <h3>${event.title}</h3>
+                    <p>${event.description}</p>
+                    <div class="event-details">
+                        <div class="event-detail">
+                            <span class="event-detail-label">📅 Date & Time</span>
+                            <span class="event-detail-value">${event.date} | ${event.time}</span>
+                        </div>
+                        <div class="event-detail">
+                            <span class="event-detail-label">👥 Participants</span>
+                            <span class="event-detail-value">${event.registered}/${event.spots} registered</span>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Registration Progress</span>
+                            <span>${Math.round(progressPercentage)}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                `;
+
+                eventsGrid.appendChild(card);
+            });
+        }
+
+        // ============ INTERSECTION OBSERVER FOR SCROLL ANIMATIONS ============
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // ============ NAVBAR STICKY & HAMBURGER MENU ============
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ============ BUTTON INTERACTIONS ============
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const text = e.target.textContent.trim();
+                if (text === 'Explore Events') {
+                    document.getElementById('events').scrollIntoView({ behavior: 'smooth' });
+                } else if (text === 'Host Event') {
+                    document.getElementById('host').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ============ HOST FORM SUBMISSION ============
+        document.getElementById('hostForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = {
+                title: document.getElementById('eventTitle').value,
+                description: document.getElementById('eventDescription').value,
+                date: document.getElementById('eventDate').value,
+                time: document.getElementById('eventTime').value,
+                category: document.getElementById('eventCategory').value,
+                spots: document.getElementById('eventSpots').value,
+                hostName: document.getElementById('hostName').value
+            };
+            console.log('Event submitted:', formData);
+            alert('Event created successfully! Thank you for hosting with dBETA.');
+            document.getElementById('hostForm').reset();
+        });
+
+        // ============ PARALLAX EFFECT ============
+        window.addEventListener('scroll', () => {
+            const parallaxElement = document.querySelector('.hero');
+            const scrollPosition = window.scrollY;
+            if (parallaxElement) {
+                parallaxElement.style.backgroundPosition = `center ${scrollPosition * 0.5}px`;
+            }
+        });
+
+        // ============ INITIALIZE ============
+        renderEvents();
+
+        // Observe all event cards for animation
+        document.querySelectorAll('.event-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Stagger animations for cards
+        document.querySelectorAll('.event-card').forEach((card, index) => {
+            card.style.animation = `fadeInUp 0.6s ease ${index * 0.1}s both`;
+        });
+    </script>
+</body>
+</html>
